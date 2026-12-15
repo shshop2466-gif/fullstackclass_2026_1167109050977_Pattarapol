@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pattarapol Kaewjarearn - CV & Contact</title>
+  <style>
+    :root {
+      --bg-color: #f3f4f6;
+      --card-bg: #ffffff;
+      --sidebar-bg: #f8fafc;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --border-color: #e5e7eb;
+      --tag-bg: #eef2ff;
+      --tag-text: #4338ca;
+      --bar-bg: #e5e7eb;
+      --danger: #ef4444;
+    }
+
+    body.dark-mode {
+      --bg-color: #111827;
+      --card-bg: #1f2937;
+      --sidebar-bg: #18202f;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --border-color: #374151;
+      --tag-bg: #312e81;
+      --tag-text: #c7d2fe;
+      --bar-bg: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 1.5rem 1rem;
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .top-nav {
+      max-width: 960px;
+      margin: 0 auto 1.25rem auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--card-bg);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.55rem 1.15rem;
+      border: none;
+      border-radius: 8px;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background-color: var(--sidebar-bg);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .page-view {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .cv-container {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .sidebar {
+      background-color: var(--sidebar-bg);
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 2.75rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+    }
+
+    .name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .role {
+      font-size: 0.95rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-list {
+      width: 100%;
+      list-style: none;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+    }
+
+    .contact-list li:last-child {
+      border-bottom: none;
+    }
+
+    .contact-list a {
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      color: var(--primary);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-email { background-color: #ec4899; }
+    .dot-github { background-color: #3b82f6; }
+    .dot-linkedin { background-color: #10b981; }
+
+    .action-buttons {
+      width: 100%;
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .main-content {
+      padding: 2.5rem;
+    }
+
+    .section {
+      margin-bottom: 2.25rem;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .edu-year {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .edu-school {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      background-color: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .skill-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.5rem;
+    }
+
+    .skill-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bar-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      border-radius: 999px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: var(--sidebar-bg);
+    }
+
+    .project-banner {
+      height: 8px;
+    }
+
+    .banner-orange { background-color: #f97316; }
+    .banner-blue { background-color: #3b82f6; }
+    .banner-purple { background-color: #8b5cf6; }
+    .banner-teal { background-color: #14b8a6; }
+
+    .project-body {
+      padding: 1.15rem;
+    }
+
+    .project-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .contact-card {
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border-color);
+      padding: 2.5rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .contact-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-header h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--sidebar-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-control.invalid {
+      border-color: var(--danger);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    .error-text.visible {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .cv-container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .skill-bars,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .top-nav,
+      .action-buttons {
+        display: none;
+      }
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+      .cv-container {
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-target="profilePage">ประวัติส่วนตัว (CV)</button>
+      <button class="tab-btn" data-target="contactPage">ติดต่อฉัน (Contact)</button>
+    </div>
+    <button class="btn btn-secondary" id="themeToggle" style="width: auto; padding: 0.45rem 0.9rem; font-size: 0.85rem;">Dark Mode</button>
+  </nav>
+
+  <div id="profilePage" class="page-view active">
+    <div class="cv-container">
+      <aside class="sidebar">
+        <div class="avatar">PK</div>
+        <h1 class="name">Pattarapol Kaewjarearn</h1>
+        <p class="role">Computer Science Student (Year 3)</p>
+
+        <ul class="contact-list">
+          <li>
+            <span class="dot dot-email"></span>
+            <a href="mailto:pattarapol.k@example.com">pattarapol.k@example.com</a>
+          </li>
+          <li>
+            <span class="dot dot-github"></span>
+            <a href="https://github.com/pattarapol-dev" target="_blank">github.com/pattarapol-dev</a>
+          </li>
+          <li>
+            <span class="dot dot-linkedin"></span>
+            <a href="https://linkedin.com/in/pattarapol-k" target="_blank">linkedin.com/in/pattarapol-k</a>
+          </li>
+        </ul>
+
+        <div class="action-buttons">
+          <button class="btn btn-secondary" id="goToContactBtn">ส่งข้อความติดต่อ</button>
+          <button class="btn btn-primary" onclick="window.print()">Print / PDF</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="section">
+          <h2 class="section-title">Education</h2>
+          <div class="edu-header">
+            <span class="edu-degree">B.Sc. in Computer Science</span>
+            <span class="edu-year">Year 3 • Semester 1/2569</span>
+          </div>
+          <p class="edu-school">Faculty of Science and Technology, Rajamangala University of Technology Thanyaburi (RMUTT)</p>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Skills</h2>
+          <div class="skills-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Computer Vision</span>
+            <span class="tag">C++</span>
+            <span class="tag">HTML / CSS / JS</span>
+            <span class="tag">UI/UX Design (Figma)</span>
+            <span class="tag">Machine Learning</span>
+          </div>
+
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span>Python & OpenCV</span>
+                <span>90%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 90%;"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span>UI/UX Design (Figma & Canva)</span>
+                <span>88%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 88%;"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span>Web Development (HTML/CSS/JS)</span>
+                <span>85%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 85%;"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-info">
+                <span>C++ & Algorithms</span>
+                <span>80%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: 80%;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Projects</h2>
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-banner banner-orange"></div>
+              <div class="project-body">
+                <h3 class="project-title">Corporate Tax AI & CV Assistant</h3>
+                <p class="project-desc">Automated e-Receipt verification using Computer Vision & OCR combined with RAG tax law intelligence.</p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-banner banner-blue"></div>
+              <div class="project-body">
+                <h3 class="project-title">Real-Time Hand Landmark Detection</h3>
+                <p class="project-desc">Python 3.13 & MediaPipe system streaming live mobile camera feed via iVCam for gesture tracking.</p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-banner banner-purple"></div>
+              <div class="project-body">
+                <h3 class="project-title">Proton VPN Mobile UI Redesign</h3>
+                <p class="project-desc">Redesigned 8 mobile interface screens in Figma based on UX research interviews across multiple user groups.</p>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-banner banner-teal"></div>
+              <div class="project-body">
+                <h3 class="project-title">Personal Expense Tracker Web App</h3>
+                <p class="project-desc">Single-file HTML/CSS/JS financial tracking application with historical date filtering.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="contactPage" class="page-view">
+    <div class="contact-card">
+      <div class="contact-header">
+        <h2>ฟอร์มติดต่อ (Contact Form)</h2>
+        <p>กรุณากรอกข้อมูลให้ครบถ้วนทุกช่องเพื่อส่งข้อความถึงภัทรพล</p>
+      </div>
+
+      <form id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="senderName">ชื่อ - นามสกุล *</label>
+          <input type="text" id="senderName" class="form-control" placeholder="ระบุชื่อของคุณ">
+          <div class="error-text" id="nameError">กรุณากรอกชื่อ - นามสกุล</div>
+        </div>
+
+        <div class="form-group">
+          <label for="senderEmail">อีเมลติดต่อกลับ *</label>
+          <input type="email" id="senderEmail" class="form-control" placeholder="example@email.com">
+          <div class="error-text" id="emailError">กรุณากรอกอีเมลให้ถูกต้องและครบถ้วน</div>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">หัวข้อเรื่อง *</label>
+          <input type="text" id="subject" class="form-control" placeholder="ระบุหัวข้อที่ต้องการติดต่อ">
+          <div class="error-text" id="subjectError">กรุณากรอกหัวข้อเรื่อง</div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">รายละเอียดข้อความ *</label>
+          <textarea id="message" class="form-control" placeholder="พิมพ์ข้อความของคุณที่นี่..."></textarea>
+          <div class="error-text" id="messageError">กรุณากรอกรายละเอียดข้อความ</div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" id="backToProfileBtn">กลับหน้าประวัติส่วนตัว</button>
+          <button type="submit" class="btn btn-primary">ส่งข้อความ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      themeToggle.textContent = document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
+    });
+
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const pageViews = document.querySelectorAll('.page-view');
+
+    function switchPage(targetId) {
+      tabButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === targetId);
+      });
+      pageViews.forEach(view => {
+        view.classList.toggle('active', view.id === targetId);
+      });
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => switchPage(btn.dataset.target));
+    });
+
+    document.getElementById('goToContactBtn').addEventListener('click', () => switchPage('contactPage'));
+    document.getElementById('backToProfileBtn').addEventListener('click', () => switchPage('profilePage'));
+
+    const contactForm = document.getElementById('contactForm');
+    const senderName = document.getElementById('senderName');
+    const senderEmail = document.getElementById('senderEmail');
+    const subject = document.getElementById('subject');
+    const message = document.getElementById('message');
+
+    function setFieldError(inputEl, errorEl, hasError) {
+      if (hasError) {
+        inputEl.classList.add('invalid');
+        errorEl.classList.add('visible');
+      } else {
+        inputEl.classList.remove('invalid');
+        errorEl.classList.remove('visible');
+      }
+    }
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const nameVal = senderName.value.trim();
+      const emailVal = senderEmail.value.trim();
+      const subjectVal = subject.value.trim();
+      const messageVal = message.value.trim();
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      const isNameEmpty = nameVal === '';
+      const isEmailInvalid = emailVal === '' || !emailPattern.test(emailVal);
+      const isSubjectEmpty = subjectVal === '';
+      const isMessageEmpty = messageVal === '';
+
+      setFieldError(senderName, document.getElementById('nameError'), isNameEmpty);
+      setFieldError(senderEmail, document.getElementById('emailError'), isEmailInvalid);
+      setFieldError(subject, document.getElementById('subjectError'), isSubjectEmpty);
+      setFieldError(message, document.getElementById('messageError'), isMessageEmpty);
+
+      if (isNameEmpty || isEmailInvalid || isSubjectEmpty || isMessageEmpty) {
+        alert('กรุณากรอกข้อมูลให้ครบถ้วนและถูกต้องทุกช่องก่อนส่งข้อความ');
+        return;
+      }
+
+      alert('ส่งข้อความเสร็จสิ้น');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
