@@ -1,0 +1,180 @@
+:root {
+    --bg-sky: #a8e6cf;
+    --bg-grid: #92d8be;
+    --panel-bg: #fff8e7;
+    --border-dark: #3b2d38;
+    --rpg-yellow: #ffd166;
+    --rpg-green: #06d6a0;
+    --rpg-pink: #ff8fab;
+    --rpg-blue: #74c0fc;
+    --rpg-purple: #d0bfff;
+    --shadow-color: #3b2d38;
+}
+
+body {
+    background-color: var(--bg-sky);
+    background-image:
+        linear-gradient(var(--bg-grid) 2px, transparent 2px),
+        linear-gradient(90deg, var(--bg-grid) 2px, transparent 2px);
+    background-size: 32px 32px;
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    color: var(--border-dark);
+}
+
+.rpg-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: #e63946;
+    text-shadow: 3px 3px 0px var(--rpg-yellow);
+    letter-spacing: 2px;
+}
+
+.rpg-title-sm {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.95rem;
+}
+
+.rpg-section-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.9rem;
+    color: var(--border-dark);
+    border-bottom: 3px dashed var(--border-dark);
+    padding-bottom: 8px;
+}
+
+.rpg-subtitle {
+    font-size: 1.4rem;
+    color: #5c4755;
+}
+
+.rpg-panel {
+    background-color: var(--panel-bg);
+    border: 4px solid var(--border-dark);
+    box-shadow: 6px 6px 0px var(--shadow-color);
+    padding: 1.25rem;
+    border-radius: 0;
+}
+
+.header-panel {
+    background-color: #ffe5ec;
+}
+
+.rpg-input {
+    border: 3px solid var(--border-dark);
+    border-radius: 0;
+    background-color: #ffffff;
+    font-size: 1.25rem;
+    color: var(--border-dark);
+}
+
+.rpg-input:focus {
+    border-color: #e63946;
+    box-shadow: 3px 3px 0px var(--rpg-yellow);
+}
+
+.rpg-label-tag {
+    border: 3px solid var(--border-dark);
+    border-right: 0;
+    border-radius: 0;
+    background-color: var(--rpg-purple);
+    color: var(--border-dark);
+    font-weight: bold;
+}
+
+.rpg-checkbox {
+    border: 3px solid var(--border-dark);
+    border-radius: 0;
+    width: 1.2em;
+    height: 1.2em;
+}
+
+.rpg-btn {
+    border: 3px solid var(--border-dark);
+    border-radius: 0;
+    box-shadow: 4px 4px 0px var(--shadow-color);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.72rem;
+    padding: 0.65rem 1rem;
+    color: var(--border-dark);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.rpg-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px var(--shadow-color);
+    color: var(--border-dark);
+}
+
+.rpg-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0px var(--shadow-color);
+}
+
+.rpg-btn-yellow { background-color: var(--rpg-yellow); }
+.rpg-btn-green { background-color: var(--rpg-green); }
+.rpg-btn-pink { background-color: var(--rpg-pink); }
+.rpg-btn-blue { background-color: var(--rpg-blue); }
+
+.rpg-card {
+    background-color: #ffffff;
+    border: 4px solid var(--border-dark);
+    box-shadow: 5px 5px 0px var(--shadow-color);
+    border-radius: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.rpg-card-icon {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.2rem;
+    border-bottom: 4px solid var(--border-dark);
+    background-color: #fdf0d5;
+}
+
+.rpg-price-tag {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.85rem;
+    color: #d97706;
+}
+
+.rpg-badge {
+    border: 2px solid var(--border-dark);
+    border-radius: 0;
+    font-size: 0.95rem;
+    padding: 2px 8px;
+}
+
+.rpg-offcanvas {
+    background-color: var(--panel-bg);
+    border-left: 5px solid var(--border-dark);
+}
+
+.cart-item-box {
+    background-color: #ffffff;
+    border: 3px solid var(--border-dark);
+    box-shadow: 3px 3px 0px var(--shadow-color);
+    padding: 0.65rem;
+    margin-bottom: 0.75rem;
+}
+
+.rpg-total-box {
+    background-color: #ffe5ec;
+    border: 4px solid var(--border-dark);
+    box-shadow: 4px 4px 0px var(--shadow-color);
+}
+
+.text-warning-dark {
+    color: #c2410c;
+}
+
+.rpg-toast {
+    border: 4px solid var(--border-dark);
+    border-radius: 0;
+    box-shadow: 5px 5px 0px var(--shadow-color);
+    background-color: var(--panel-bg);
+}
