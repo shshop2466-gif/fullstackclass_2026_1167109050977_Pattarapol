@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pixel RPG Item Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container py-4">
+        <div class="rpg-panel header-panel mb-4 text-center">
+            <h1 class="rpg-title mb-2">PIXEL ITEM SHOP</h1>
+            <p class="rpg-subtitle mb-0">Welcome, Adventurer! Gear up for your quest.</p>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <button class="btn rpg-btn rpg-btn-yellow" type="button" data-bs-toggle="collapse" data-bs-target="#productForm" aria-expanded="false" aria-controls="productForm">
+                <i class="bi bi-plus-square-fill me-1"></i> Toggle Item Form
+            </button>
+            <button class="btn rpg-btn rpg-btn-pink position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-controls="cartDrawer">
+                <i class="bi bi-cart4 me-1"></i> Inventory Cart
+                <span id="cartCountBadge" class="badge bg-warning text-dark ms-1">0</span>
+            </button>
+        </div>
+
+        <form id="productForm" class="collapse rpg-panel mb-4">
+            <h4 class="rpg-section-title mb-3">CRAFT / ADD NEW ITEM</h4>
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <label for="productName" class="form-label">Item Name</label>
+                    <input type="text" name="productName" id="productName" class="form-control rpg-input" placeholder="e.g. Health Potion" required>
+                </div>
+                <div class="col-12 col-md-3">
+                    <label for="productPrice" class="form-label">Price (Gold)</label>
+                    <input type="number" name="productPrice" id="productPrice" class="form-control rpg-input" min="0" step="1" placeholder="100" required>
+                </div>
+                <div class="col-12 col-md-3">
+                    <label for="productCategory" class="form-label">Category</label>
+                    <select name="productCategory" id="productCategory" class="form-select rpg-input">
+                        <option value="">Select category</option>
+                        <option value="weapon">Weapon</option>
+                        <option value="armor">Armor</option>
+                        <option value="potion">Potion</option>
+                        <option value="accessory">Accessory</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label for="productDescription" class="form-label">Item Description</label>
+                    <textarea name="productDescription" id="productDescription" class="form-control rpg-input" rows="2" placeholder="Restores 50 HP instantly."></textarea>
+                </div>
+                <div class="col-12 d-flex justify-content-between align-items-center">
+                    <div class="form-check">
+                        <input class="form-check-input rpg-checkbox" type="checkbox" name="active" id="active" checked>
+                        <label class="form-check-label" for="active">In Stock (Active)</label>
+                    </div>
+                    <button type="button" class="btn rpg-btn rpg-btn-green" onclick="submitForm()">
+                        <i class="bi bi-check-lg me-1"></i> Add Item
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div class="rpg-panel mb-4">
+            <div class="row g-2 align-items-center">
+                <div class="col-12 col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control rpg-input" id="keyword" placeholder="Search items..." oninput="displayProducts()">
+                        <button class="btn rpg-btn rpg-btn-blue" type="button" onclick="displayProducts()">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text rpg-label-tag">Filter:</span>
+                        <select id="categoryFilter" class="form-select rpg-input" onchange="displayProducts()">
+                            <option value="all">All Categories</option>
+                            <option value="weapon">Weapon</option>
+                            <option value="armor">Armor</option>
+                            <option value="potion">Potion</option>
+                            <option value="accessory">Accessory</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rpg-panel">
+            <h4 class="rpg-section-title mb-3">SHOP SHELF</h4>
+            <div id="productList" class="row g-3"></div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end rpg-offcanvas" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerLabel">
+        <div class="offcanvas-header border-bottom border-4 border-dark">
+            <h5 class="offcanvas-title rpg-title-sm" id="cartDrawerLabel">ADVENTURER CART</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItems" class="flex-grow-1 mb-3"></div>
+            <div class="rpg-total-box p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fs-4">TOTAL:</span>
+                    <span id="cartTotal" class="fs-3 fw-bold text-warning-dark">0 G</span>
+                </div>
+                <button class="btn rpg-btn rpg-btn-green w-100" onclick="checkoutCart()">
+                    <i class="bi bi-bag-check-fill me-1"></i> Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast rpg-toast" role="alert" id="toast-container">
+            <div class="toast-header border-bottom border-3 border-dark bg-warning">
+                <strong class="me-auto text-dark">QUEST LOG</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body fs-5" id="toastMessage">
+                Please enter all required fields.
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
